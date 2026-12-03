@@ -1,8 +1,17 @@
 import { Navigate, Outlet, useLocation, useMatches, Link } from 'react-router-dom'
 import { ShieldAlert } from 'lucide-react'
 import { useAuthStore } from '@/features/auth/stores/auth.store'
+import SessionGate from '@/features/auth/components/SessionGate'
 
 export default function RequireSession({ children }) {
+  return (
+    <SessionGate>
+      <Guard>{children}</Guard>
+    </SessionGate>
+  )
+}
+
+function Guard({ children }) {
   const user = useAuthStore((state) => state.user)
   const location = useLocation()
   const matches = useMatches()

@@ -136,6 +136,21 @@ test('a successful response from an old account cannot enter the new account vie
   await assert.rejects(pending, (error) => error instanceof ApiError && error.status === 401)
 })
 
+test('an anonymous request sent while the session was restoring survives the session settling', async () => {
+  let release
+  const state = fixture(
+    () =>
+      new Promise((resolve) => {
+        release = resolve
+      }),
+  )
+  state.replaceSession({ accessToken: null, sessionKey: 'restoring' })
+  const pending = state.client.get('/products')
+  state.replaceSession({ accessToken: null, sessionKey: null })
+  release(json([{ id: 'p1' }]))
+  assert.deepEqual(await pending, [{ id: 'p1' }])
+})
+
 test('multipart image upload retains the file and browser boundary when refreshing an expired access token', async () => {
   const form = new FormData()
   form.append('file', new Blob(['image-bytes'], { type: 'image/png' }), 'photo.png')

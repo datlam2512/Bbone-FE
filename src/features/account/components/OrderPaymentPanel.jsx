@@ -10,6 +10,7 @@ import { useResource } from '@/shared/hooks/use-resource'
 import { useCommand } from '@/shared/hooks/use-command'
 import { dateTime } from '@/shared/lib/workflows'
 import { formatMoney } from '@/shared/lib/format'
+import { safeExternalUrl } from '@/shared/lib/url'
 import PaymentCopyField from './PaymentCopyField'
 
 export default function OrderPaymentPanel({ payment, refresh, beneficiary, canPay }) {
@@ -107,7 +108,7 @@ export default function OrderPaymentPanel({ payment, refresh, beneficiary, canPa
                     </VStack>
                   ) : (
                     <img
-                      src={payment.checkoutUrl}
+                      src={safeExternalUrl(payment.checkoutUrl) ?? undefined}
                       alt="QR chuyển khoản cho đơn hàng"
                       width="240"
                       height="240"

@@ -128,7 +128,9 @@ export function createApiClient({
       headers.set('Authorization', 'Bearer ' + token)
       response = await send(path, { ...options, headers })
     }
-    if (auth && initial.sessionKey && getSession().sessionKey !== initial.sessionKey) {
+    // Only credentialed responses belong to an account; anonymous ones (e.g. sent while the
+    // session was still restoring) stay valid when the session settles.
+    if (auth && initial.accessToken && getSession().sessionKey !== initial.sessionKey) {
       throw new ApiError('Phiên đăng nhập đã thay đổi.', { status: 401 })
     }
     const body = await readBody(response, responseType)

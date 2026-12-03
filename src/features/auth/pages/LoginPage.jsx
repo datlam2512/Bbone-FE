@@ -8,15 +8,19 @@ import AuthLayout from '../components/AuthLayout'
 import PasswordField from '../components/PasswordField'
 import { signIn } from '../services/session.service'
 import { useAuthStore } from '../stores/auth.store'
+import AppLoading from '@/shared/components/feedback/AppLoading'
 
 export default function LoginPage() {
   const navigate = useNavigate(),
     location = useLocation(),
-    user = useAuthStore((s) => s.user)
+    user = useAuthStore((s) => s.user),
+    restoring = useAuthStore((s) => ['initializing', 'restoring'].includes(s.status))
   const [pending, setPending] = useState(false),
     [error, setError] = useState(null),
     [verify, setVerify] = useState(false)
   if (user) return <Navigate to={loginDestination(user.role, location.state?.from)} replace />
+  // A returning user would otherwise see the form flash before being redirected.
+  if (restoring) return <AppLoading />
   async function submit(e) {
     e.preventDefault()
     if (pending) return

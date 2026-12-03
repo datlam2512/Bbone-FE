@@ -10,6 +10,7 @@ import ResourceState from '@/shared/components/ui/ResourceState'
 import MediaImage from '@/shared/components/ui/MediaImage'
 import { parseList } from '@/shared/lib/workflows'
 import { formatMoney } from '@/shared/lib/format'
+import { telHref } from '@/shared/lib/url'
 
 export default function ClinicDetailPage() {
   const { clinicId } = useParams()
@@ -82,7 +83,7 @@ export default function ClinicDetailPage() {
                   <p className="text-sm leading-7">{clinic.address}</p>
                   <p className="text-sm text-slate-600">{data.profile?.workingHours}</p>
                   {publicPhone(clinic.phone) && (
-                    <a href={'tel:' + clinic.phone} className="font-semibold text-brand-600">
+                    <a href={telHref(clinic.phone)} className="font-semibold text-brand-600">
                       {publicPhone(clinic.phone)}
                     </a>
                   )}

@@ -9,6 +9,7 @@ import ResourceState from '@/shared/components/ui/ResourceState'
 import DataTable from '@/shared/components/ui/DataTable'
 import { itemsOf, dateTime, parseList } from '@/shared/lib/workflows'
 import AdminDialog from './AdminDialog'
+import { safeExternalUrl } from '@/shared/lib/url'
 
 export default function RevisionInbox({ onPublished }) {
   const [page, setPage] = useState(1)
@@ -115,7 +116,12 @@ export default function RevisionInbox({ onPublished }) {
         />
       </ResourceState>
       {selectedId && (
-        <AdminDialog open={!!selectedId} onClose={() => setSelectedId(null)} title="Nội dung bản sửa" size="max-w-4xl">
+        <AdminDialog
+          open={!!selectedId}
+          onClose={() => setSelectedId(null)}
+          title="Nội dung bản sửa"
+          size="max-w-4xl"
+        >
           <Feedback command={command} />
           <ResourceState {...detail} empty={!revision}>
             {revision && (
@@ -126,13 +132,13 @@ export default function RevisionInbox({ onPublished }) {
                   {revision.content}
                 </p>
                 {parseList(revision.referencesJson).map((reference, index) => {
-                  const url = reference.Url || reference.url
-                  return typeof url === 'string' && url.startsWith('https://') ? (
+                  const url = safeExternalUrl(reference.Url || reference.url)
+                  return url ? (
                     <a
                       key={url + index}
                       href={url}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="text-sm text-brand-700 underline"
                     >
                       {reference.Title || reference.title || 'Nguồn tham khảo'}

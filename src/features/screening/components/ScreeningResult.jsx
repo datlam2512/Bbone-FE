@@ -6,6 +6,7 @@ import { VStack } from '@astryxdesign/core/VStack'
 import { useAuthStore } from '@/features/auth/stores/auth.store'
 import { bodyRegions, outcomeLabels } from '../lib/screening-content'
 import JointIllustration from './JointIllustration'
+import { safeExternalUrl } from '@/shared/lib/url'
 export default function ScreeningResult({ flow }) {
   const user = useAuthStore((state) => state.user)
   const [consent, setConsent] = useState(false)
@@ -103,17 +104,20 @@ export default function ScreeningResult({ flow }) {
         </details>
         <section className="space-y-2 border-t border-slate-100 pt-5">
           <h2 className="text-sm font-semibold">Nguồn tham khảo</h2>
-          {result.sources.map((url) => (
-            <a
-              key={url}
-              href={url}
-              target="_blank"
-              rel="noreferrer"
-              className="block break-all text-xs leading-6 text-brand-700 underline"
-            >
-              NHS — {url.split('/').filter(Boolean).at(-1).replaceAll('-', ' ')}
-            </a>
-          ))}
+          {result.sources
+            .map(safeExternalUrl)
+            .filter(Boolean)
+            .map((url) => (
+              <a
+                key={url}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block break-all text-xs leading-6 text-brand-700 underline"
+              >
+                NHS — {url.split('/').filter(Boolean).at(-1).replaceAll('-', ' ')}
+              </a>
+            ))}
           <p className="text-xs leading-6 text-slate-500">{result.disclaimer}</p>
         </section>
       </VStack>
