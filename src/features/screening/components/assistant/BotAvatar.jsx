@@ -15,7 +15,7 @@ function Mouth({ mood }) {
     )
   if (mood === 'thinking') return <circle cx="108" cy="104" r="4" className="fill-white" />
   if (mood === 'concerned')
-    return <path d="M90 107 q10 -7 20 0" className="stroke-white" {...line} />
+    return <path d="M90 106 q5 -4 10 0 t10 0" className="stroke-white" {...line} />
   if (mood === 'sleepy') return <path d="M93 104 h14" className="stroke-white" {...line} />
   return <path d="M87 99 q13 12 26 0" className="stroke-white" {...line} />
 }
@@ -137,8 +137,8 @@ export default function BotAvatar({ mood = 'happy', wave = false, still = false,
         <ellipse cx="132" cy="102" rx="7" ry="4" className="fill-pink-300/80" />
         {mood === 'concerned' && (
           <g className="stroke-white" {...line} strokeWidth="3">
-            <path d="M73 68 l14 4" />
-            <path d="M127 68 l-14 4" />
+            <path d="M72 70 l14 -5" />
+            <path d="M128 70 l-14 -5" />
           </g>
         )}
       </g>

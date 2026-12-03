@@ -63,7 +63,10 @@ export function useHealthAssistant() {
     const history = [...messages, userMessage]
       .filter((message) => !message.local)
       .slice(-HISTORY_LIMIT)
-      .map(({ role, content: body }) => ({ role, content: body }))
+      // The server only trusts its own replies: each assistant turn goes back with the signature it was issued with.
+      .map(({ role, content: body, signature }) =>
+        signature ? { role, content: body, signature } : { role, content: body },
+      )
     setMessages((current) => [...current, userMessage])
     setFailed(null)
     setPending(true)
@@ -85,6 +88,7 @@ export function useHealthAssistant() {
           source: reply.source,
           disclaimer: reply.disclaimer,
           references: reply.references || [],
+          signature: reply.signature,
         },
       ])
       return true

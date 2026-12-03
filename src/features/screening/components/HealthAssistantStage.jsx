@@ -107,9 +107,10 @@ export default function HealthAssistantStage({ onUseQuestionnaire }) {
         {!bot.started && (
           <nav aria-label="Gợi ý câu hỏi" className="mt-4">
             <p className="mb-2 text-xs font-semibold text-slate-500">Bạn có thể bắt đầu bằng:</p>
-            <ul className="flex flex-wrap gap-2">
+            {/* Phones: one swipeable row instead of four stacked lines. */}
+            <ul className="no-scrollbar -mx-5 flex snap-x scroll-px-5 gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
               {starters.map((text) => (
-                <li key={text}>
+                <li key={text} className="shrink-0 snap-start">
                   <button
                     type="button"
                     onClick={() => bot.send(text)}
@@ -134,15 +135,16 @@ export default function HealthAssistantStage({ onUseQuestionnaire }) {
         : ''
 
   return (
-    <VStack gap={6} className="mx-auto w-full max-w-2xl">
-      <header className="text-center">
-        <p className="mx-auto mb-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-700 shadow-sm ring-1 ring-brand-100">
+    <VStack gap={5} className="mx-auto w-full max-w-2xl">
+      {/* On phones the intro gives way to the bot once the chat starts, keeping bot and answer on screen. */}
+      <header className={cn('text-center', bot.started && 'max-sm:sr-only')}>
+        <p className="mx-auto mb-2 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-700 shadow-sm ring-1 ring-brand-100 sm:mb-3">
           <Sparkles size={14} /> Trợ lý AI xương khớp
         </p>
-        <h1 className="text-2xl font-bold text-ink sm:text-3xl">
+        <h1 className="text-xl font-bold text-balance text-ink sm:text-3xl">
           Hôm nay bạn thấy trong người thế nào?
         </h1>
-        <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-slate-600">
+        <p className="mx-auto mt-2 hidden max-w-lg text-sm leading-6 text-slate-600 sm:block">
           Trò chuyện cùng {BOT_NAME} để được gợi ý hướng chăm sóc phù hợp. Bbone không lưu lại nội
           dung trò chuyện.
         </p>
@@ -151,7 +153,7 @@ export default function HealthAssistantStage({ onUseQuestionnaire }) {
       <section
         ref={stageRef}
         aria-label={`Trò chuyện với ${BOT_NAME}`}
-        className="relative isolate flex scroll-mt-24 flex-col items-center gap-5"
+        className="relative isolate flex scroll-mt-24 flex-col items-center gap-4 sm:gap-5"
       >
         {decor.map(([Icon, place]) => (
           <Icon
@@ -168,9 +170,15 @@ export default function HealthAssistantStage({ onUseQuestionnaire }) {
               bot.reset()
               inputRef.current?.focus()
             }}
-            className={cn(buttonStyles.ghost, 'absolute top-0 right-0 z-10 px-3 py-1.5 text-xs')}
+            aria-label="Trò chuyện mới"
+            title="Trò chuyện mới"
+            className={cn(
+              buttonStyles.ghost,
+              'absolute top-0 right-0 z-10 size-10 justify-center p-0 text-xs shadow-sm sm:size-auto sm:px-3 sm:py-1.5',
+            )}
           >
-            <RotateCcw size={14} /> Trò chuyện mới
+            <RotateCcw size={16} />
+            <span className="hidden sm:inline">Trò chuyện mới</span>
           </button>
         )}
 
@@ -178,7 +186,7 @@ export default function HealthAssistantStage({ onUseQuestionnaire }) {
           <span
             aria-hidden="true"
             className={cn(
-              'absolute top-8 -z-10 size-36 rounded-full blur-3xl transition-all duration-700 sm:size-44',
+              'absolute top-6 -z-10 size-28 rounded-full blur-3xl transition-all duration-700 sm:top-8 sm:size-44',
               mood === 'thinking' ? 'scale-125 bg-amber-200/60' : 'bg-brand-200/60',
               mood === 'concerned' && 'bg-orange-100',
             )}
@@ -186,9 +194,9 @@ export default function HealthAssistantStage({ onUseQuestionnaire }) {
           <BotAvatar
             mood={mood}
             wave={showingReply && reply.local && !bot.started}
-            className="size-40 sm:size-48"
+            className="size-32 sm:size-48"
           />
-          <figcaption className="mt-1 flex items-center gap-2 text-sm text-slate-600">
+          <figcaption className="mt-1 flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-sm text-slate-600 shadow-sm ring-1 ring-brand-100 backdrop-blur">
             <strong className="font-bold text-ink">{BOT_NAME}</strong>
             <span aria-hidden="true" className="relative flex size-2.5">
               {mood !== 'sleepy' && (
@@ -208,12 +216,10 @@ export default function HealthAssistantStage({ onUseQuestionnaire }) {
         </p>
       </section>
 
-      <Composer
-        inputRef={inputRef}
-        disabled={bot.phase !== 'ready' || !bot.consent}
-        busy={bot.pending}
-        onSend={bot.send}
-      />
+      {/* Until the user has agreed, the consent bubble's own button is the only next step. */}
+      {bot.phase === 'ready' && bot.consent && (
+        <Composer inputRef={inputRef} busy={bot.pending} onSend={bot.send} />
+      )}
 
       <ConversationHistory messages={bot.messages} />
     </VStack>
