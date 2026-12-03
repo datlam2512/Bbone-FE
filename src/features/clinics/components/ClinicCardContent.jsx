@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { publicPhone } from '@/shared/lib/contact'
 import { Hospital, MapPin, Star } from 'lucide-react'
 import MediaImage from '@/shared/components/ui/MediaImage'
+import { safeExternalUrl, telHref } from '@/shared/lib/url'
 
 export default function ClinicCardContent({ item }) {
   const { clinic, images, rating } = item
@@ -17,15 +18,17 @@ export default function ClinicCardContent({ item }) {
           {clinic.address}
         </p>
         <footer className="flex flex-wrap gap-3 text-sm font-semibold text-brand-700">
-          {clinic.phone && <a href={'tel:' + clinic.phone}>Gọi {clinic.phone}</a>}
-          <a
-            href={item.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:underline"
-          >
-            Trang bệnh viện ↗
-          </a>
+          {telHref(clinic.phone) && <a href={telHref(clinic.phone)}>Gọi {clinic.phone}</a>}
+          {safeExternalUrl(item.sourceUrl) && (
+            <a
+              href={safeExternalUrl(item.sourceUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+            >
+              Trang bệnh viện ↗
+            </a>
+          )}
         </footer>
       </section>
     )

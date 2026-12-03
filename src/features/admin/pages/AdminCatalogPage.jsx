@@ -15,6 +15,7 @@ import DataTable from '@/shared/components/ui/DataTable'
 import { itemsOf } from '@/shared/lib/workflows'
 import { formatMoney } from '@/shared/lib/format'
 import { queryString } from '@/shared/api/query-string'
+import { safeExternalUrl } from '@/shared/lib/url'
 
 const configs = {
   products: {
@@ -388,7 +389,7 @@ export default function AdminCatalogPage({ kind = 'products' }) {
               render: (r) =>
                 r.sourceUrl ? (
                   <a
-                    href={r.sourceUrl}
+                    href={safeExternalUrl(r.sourceUrl) ?? undefined}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-medium text-brand-700 hover:underline"

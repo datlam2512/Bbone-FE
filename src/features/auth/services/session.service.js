@@ -25,8 +25,11 @@ export function restoreSession(force = false) {
       useAuthStore.getState().setUser(user, key)
       return user
     } catch (error) {
-      if ([401, 403].includes(error.status)) useAuthStore.getState().clearSession(key)
-      else useAuthStore.getState().restoreFailed(error, key)
+      if ([401, 403].includes(error.status)) {
+        // No valid refresh cookie: remember it so guests skip this round-trip on later visits.
+        markSignedOut(true)
+        useAuthStore.getState().clearSession(key)
+      } else useAuthStore.getState().restoreFailed(error, key)
       return null
     } finally {
       restoration = null

@@ -8,15 +8,7 @@ import { useResource } from '@/shared/hooks/use-resource'
 import { api } from '@/shared/api/client'
 import { dateTime } from '@/shared/lib/workflows'
 import RelatedArticles from '../components/RelatedArticles'
-
-function externalUrl(value) {
-  try {
-    const url = new URL(value)
-    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null
-  } catch {
-    return null
-  }
-}
+import { safeExternalUrl as externalUrl } from '@/shared/lib/url'
 
 function articleBlocks(content) {
   let section = 0

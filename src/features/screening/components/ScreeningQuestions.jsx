@@ -5,6 +5,7 @@ import { VStack } from '@astryxdesign/core/VStack'
 import { HStack } from '@astryxdesign/core/HStack'
 import ResourceState from '@/shared/components/ui/ResourceState'
 import JointIllustration from './JointIllustration'
+import { safeExternalUrl } from '@/shared/lib/url'
 import { bodyRegions } from '../lib/screening-content'
 export default function ScreeningQuestions({ flow }) {
   const { questions, questionIndex, answers, command } = flow
@@ -129,11 +130,11 @@ export default function ScreeningQuestions({ flow }) {
                   />
                 </HStack>
               </form>
-              {question.sourceUrl && (
+              {safeExternalUrl(question.sourceUrl) && (
                 <a
-                  href={question.sourceUrl}
+                  href={safeExternalUrl(question.sourceUrl)}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="text-xs font-medium text-brand-700 underline"
                 >
                   Tham khảo hướng dẫn NHS cho câu hỏi này
