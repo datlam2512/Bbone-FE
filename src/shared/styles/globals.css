@@ -12,6 +12,124 @@
   --shadow-card: 0 2px 8px rgb(25 73 130 / 5%);
 }
 
+/* Health assistant mascot (screening page). */
+@theme {
+  --animate-bot-float: bot-float 3.6s ease-in-out infinite;
+  --animate-bot-shadow: bot-shadow 3.6s ease-in-out infinite;
+  --animate-bot-blink: bot-blink 5s ease-in-out infinite;
+  --animate-bot-talk: bot-talk 0.26s ease-in-out infinite alternate;
+  --animate-bot-wave: bot-wave 1.4s ease-in-out 2;
+  --animate-bot-think: bot-think 1.5s ease-in-out infinite;
+  --animate-bot-glow: bot-glow 1.2s ease-in-out infinite;
+  --animate-bot-pop: bot-pop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-bot-drift: bot-drift 7s ease-in-out infinite;
+
+  @keyframes bot-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes bot-shadow {
+    0%,
+    100% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scaleX(0.82);
+      opacity: 0.6;
+    }
+  }
+  @keyframes bot-blink {
+    0%,
+    93%,
+    100% {
+      transform: scaleY(1);
+    }
+    96% {
+      transform: scaleY(0.1);
+    }
+  }
+  @keyframes bot-talk {
+    from {
+      transform: scaleY(0.35);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes bot-wave {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    25%,
+    75% {
+      transform: rotate(-28deg);
+    }
+    50% {
+      transform: rotate(-8deg);
+    }
+  }
+  @keyframes bot-think {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(0.7);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes bot-glow {
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+  }
+  @keyframes bot-pop {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes bot-drift {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0);
+      opacity: 0.7;
+    }
+    50% {
+      transform: translateY(-10px) rotate(12deg);
+      opacity: 1;
+    }
+  }
+}
+
+/* Staggered animations, e.g. anim-delay-150 for the typing dots. */
+@utility anim-delay-* {
+  animation-delay: calc(--value(integer) * 1ms);
+}
+
+/* SVG parts that transform around their own box (blinking eyes, waving arm). */
+@utility box-fill {
+  transform-box: fill-box;
+}
+
 :root {
   font-synthesis: none;
   text-rendering: optimizeLegibility;
